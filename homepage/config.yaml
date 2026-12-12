@@ -1,18 +1,25 @@
-name: Homepage
-version: "2.9.1-0"
-slug: homepage
-description: "A modern, fully static, fast, secure fully proxied, highly customizable application dashboard with integrations for over 100 services and translations into multiple languages. Easily configured via YAML files or through docker label discovery."
-url: https://github.com/bytenoodle/hassioaddon/tree/main/homepage
+name: "Homepage (Ingress)"
+version: "2.10.0"
+slug: "homepage_ingress"
+description: "GetHomepage 个人导航面板（支持 HA 侧边栏 Ingress 访问）"
+url: "https://github.com"
 arch:
   - amd64
   - aarch64
-map:
-  - app_config:rw
-docker_api: true
-environment:
-  HOMEPAGE_ALLOWED_HOSTS: "*"
+init: false
+
+# 开启 Ingress 以在侧边栏显示
 ingress: true
-ingress_port: 3000
-panel_icon: "mdi:broadcast"
+ingress_port: 8099
+panel_icon: "mdi:view-dashboard"
 panel_title: "Homepage"
-panel_admin: true
+
+# 映射 /config 目录，配置将保存在 /config/homepage 下
+map:
+  - config:rw
+
+# 可选：如果也想通过浏览器独立端口直连（非必须）
+ports:
+  3000/tcp: 3000
+ports_description:
+  3000/tcp: "Web UI 独立直连端口（可选）"
