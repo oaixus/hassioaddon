@@ -11,9 +11,8 @@ map:
 docker_api: true
 environment:
   HOMEPAGE_ALLOWED_HOSTS: "*"
-ports:
-  3000/tcp: 3000
-ports_description:
-  3000/tcp: "Web interface port, default is 3000."
+ingress: true
+ingress_port: 3000
 panel_icon: "mdi:broadcast"
-webui: "http://[HOST]:[PORT:3000]"
+panel_title: "Homepage"
+panel_admin: true
